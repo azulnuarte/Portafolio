@@ -1,5 +1,6 @@
 // ===== CUENTA REGRESIVA =====
-const weddingDate = new Date("Feb 12, 2027 19:00:00").getTime();
+// Cuando sepan la hora del civil, cambiá "00:00:00" (por ejemplo "10:30:00")
+const weddingDate = new Date("Feb 12, 2027 00:00:00").getTime();
 const countdownEl = document.getElementById("countdown");
 
 function updateCountdown() {
@@ -20,35 +21,32 @@ function updateCountdown() {
 }
 
 const countdown = setInterval(updateCountdown, 1000);
-updateCountdown(); // se muestra de inmediato, sin esperar 1 segundo
+updateCountdown(); // se muestra de inmediato
 
-
-
-document.querySelectorAll(".copy-btn").forEach(function (btn) {
-    btn.addEventListener("click", async function () {
+// ===== COPIAR ALIAS =====
+document.querySelectorAll(".copy-btn[data-valor]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
         const text = btn.dataset.valor;
+        const original = btn.textContent;
 
-        // Prueba: confirmar que el botón funciona
-        if (!text) {
-            alert("El botón no tiene un CBU en data-valor.");
-            return;
-        }
-
-        try {
-            await navigator.clipboard.writeText(text);
+        const done = function () {
             btn.textContent = "¡Copiado!";
-            setTimeout(function () {
-                btn.textContent = "Copiar CBU";
-            }, 1800);
-        } catch (error) {
-            alert(
-                "El botón funciona, pero el navegador bloqueó la copia. CBU: " + text
-            );
+            setTimeout(function () { btn.textContent = original; }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done);
+        } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
         }
     });
 });
-
-
 
 // ===== FOTOS: aparecen al bajar =====
 const reveals = document.querySelectorAll(".reveal");
