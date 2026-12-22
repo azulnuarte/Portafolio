@@ -1,14 +1,17 @@
 // ===== CUENTA REGRESIVA =====
-// Cuando sepan la hora del civil, cambiá "00:00:00" (por ejemplo "10:30:00")
-const weddingDate = new Date("Feb 12, 2027 00:00:00").getTime();
+// Festejo: 14 de febrero de 2027, 10:00 hs (hora de Argentina)
+const weddingDate = new Date("2027-02-14T10:00:00-03:00").getTime();
 const countdownEl = document.getElementById("countdown");
+let countdown;
 
 function updateCountdown() {
-    const distance = weddingDate - new Date().getTime();
+    const distance = weddingDate - Date.now();
 
-    if (distance < 0) {
-        countdownEl.innerHTML = "¡Hoy es el gran día! 💍";
-        clearInterval(countdown);
+    if (distance <= 0) {
+        // Después de las 20 hs cambia el mensaje
+        countdownEl.textContent = distance > -10 * 60 * 60 * 1000
+            ? "¡Hoy es el gran día! 💍"
+            : "¡Gracias por acompañarnos! 💍";
         return;
     }
 
@@ -17,11 +20,11 @@ function updateCountdown() {
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    countdownEl.innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    countdownEl.textContent = days + "d " + hours + "h " + minutes + "m " + seconds + "s";
 }
 
-const countdown = setInterval(updateCountdown, 1000);
 updateCountdown(); // se muestra de inmediato
+countdown = setInterval(updateCountdown, 1000);
 
 // ===== COPIAR ALIAS =====
 document.querySelectorAll(".copy-btn[data-valor]").forEach(function (btn) {

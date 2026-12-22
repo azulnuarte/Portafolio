@@ -3,6 +3,7 @@
    ========================================================= */
 :root {
     --bronze: #b89a6a;
+    --bronze-dark: #7d6334; /* para texto: se lee mejor */
     --sand:   #e2d6bc;
     --cream:  #f6f2ea;
     --grey:   #a2a9b5;
@@ -27,7 +28,7 @@ h2 {
 }
 
 a {
-    color: var(--bronze);
+    color: var(--bronze-dark);
     font-weight: 500;
     text-decoration: none;
 }
@@ -197,7 +198,7 @@ a:not(.btn):hover::after { width: 100%; }
 }
 .timer {
     font-size: 2rem;
-    color: var(--bronze);
+    color: var(--bronze-dark);
 }
 
 /* Fotos */
@@ -295,7 +296,7 @@ a:not(.btn):hover::after { width: 100%; }
 }
 .deadline {
     font-size: 1.05rem;
-    color: var(--bronze);
+    color: var(--bronze-dark);
 }
 .alias-grid {
     display: grid;
@@ -395,7 +396,7 @@ a:not(.btn):hover::after { width: 100%; }
 footer {
     padding: 20px;
     text-align: center;
-    color: var(--grey);
+    color: var(--sage);
 }
 .hashtag {
     margin-top: -8px;
